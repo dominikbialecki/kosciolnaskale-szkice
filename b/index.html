@@ -74,9 +74,12 @@
 
 <!-- 2. Zaproszenie -->
 <section class="zaproszenie">
-  <h2 class="plakat"><i data-litery data-fala>Każdy jest</i><b>mile widziany</b></h2>
+  <div class="powitanie"><div class="powitanie-scena">
+    <h2 class="plakat"><i data-litery data-fala>Każdy jest</i><b>mile <span>widziany</span></b></h2>
+    <div class="pokoj" aria-hidden="true"><img src="media/w-smiech-tlo.webp" width="1500" height="1500" alt="" loading="lazy"><p class="plakat"><i data-litery data-fala>Każdy jest</i><b>mile <span>widziany</span></b></p></div>
+    <img class="przod" src="media/w-smiech.webp" width="1500" height="1000" alt="Dwóch mężczyzn śmieje się przy kawie po nabożeństwie, jeden trzyma na rękach dziecko" loading="lazy">
+  </div></div>
   <p class="duzy">Jesteśmy kościołem w Poznaniu. Naszą tożsamość opieramy na Bogu Ojcu, Jezusie Chrystusie i Duchu Świętym. Przyjdź sam, z rodziną albo ze znajomym. Także wtedy, gdy nie wierzysz.</p>
-  <div class="okno"><img class="pelne" src="media/smiech.webp" width="1726" height="1151" alt="Dwóch mężczyzn śmieje się przy kawie po nabożeństwie, jeden trzyma na rękach dziecko" loading="lazy"></div>
 </section>
 
 <!-- 3. Pierwsza wizyta -->
@@ -87,19 +90,22 @@
   </div>
   <div class="niedziela"><div class="niedziela-scena">
   <ol class="przebieg">
-    <li>
-      <img src="media/bufet.webp" width="1300" height="866" alt="Bufet z ciastem i kawą w sali hotelu" loading="lazy">
+    <li class="pierwszy">
+      <img class="tyl" src="media/w-bufet-tlo.webp" width="1700" height="1133" alt="" loading="lazy">
       <h3>Przed</h3>
+      <img class="przod" src="media/w-bufet.webp" width="1700" height="1133" alt="Dwie osoby przy bufecie z ciastem i kawą" loading="lazy">
       <p>Przyjdź kilkanaście minut wcześniej na kawę. Powiedz komukolwiek, że jesteś pierwszy raz, a pokaże Ci salę i pomoże z dziećmi.</p>
     </li>
     <li class="srodek">
-      <img src="media/zbor.webp" width="2000" height="1333" alt="Ludzie stoją w jasnej sali podczas nabożeństwa" loading="lazy">
+      <img class="tyl" src="media/w-zbor-tlo.webp" width="1700" height="1133" alt="" loading="lazy">
       <h3>12:12</h3>
+      <img class="przod" src="media/w-zbor.webp" width="1700" height="1133" alt="Ludzie stoją w jasnej sali podczas nabożeństwa" loading="lazy">
       <p>Śpiewamy, modlimy się i słuchamy kazania z Biblii. Możesz śpiewać z nami albo po prostu siedzieć i słuchać.</p>
     </li>
-    <li>
-      <img src="media/seniorka.webp" width="1300" height="866" alt="Starsza osoba z kubkiem kawy uśmiecha się w rozmowie" loading="lazy">
+    <li class="ostatni">
+      <img class="tyl" src="media/w-seniorka-tlo.webp" width="1700" height="1133" alt="" loading="lazy">
       <h3>Po</h3>
+      <img class="przod" src="media/w-seniorka.webp" width="1700" height="1133" alt="Starsza osoba z kubkiem kawy uśmiecha się w rozmowie" loading="lazy">
       <p>Zostań na kawę i ciasto. To najlepszy moment, żeby zapytać o wszystko i poznać kilka osób.</p>
     </li>
   </ol>
@@ -123,8 +129,8 @@
 <section class="ewangelia" id="ewangelia" data-ewangelia>
   <div class="ewangelia-tlo" aria-hidden="true">
     <canvas data-woda></canvas>
-    <img class="szare" src="media/chrzest.webp" width="2028" height="1352" alt="" loading="lazy">
-    <img class="kolor" src="media/chrzest.webp" width="2028" height="1352" alt="" loading="lazy">
+    <img class="szare" src="media/chrzest.webp" width="2400" height="1502" alt="" loading="lazy">
+    <img class="kolor" src="media/chrzest.webp" width="2400" height="1502" alt="" loading="lazy">
   </div>
   <div class="ewangelia-tresc">
     <div class="krok wstep">
@@ -136,6 +142,7 @@
       <a class="przycisk" href="#">Poznaj Ewangelię</a>
       <p class="robocze">Tekst roboczy, ostateczny napisze zbór</p></div>
   </div>
+  <div class="ewangelia-przod" aria-hidden="true"><canvas data-para></canvas></div>
 </section>
 
 <!-- 5. Dlaczego ta nazwa, dlaczego ta godzina -->
@@ -147,6 +154,7 @@
       <p class="robocze">Mt 7,24–27. Tekst roboczy, ostateczny napisze zbór</p>
     </div>
   </div>
+  <img class="reka" src="media/w-reka.webp" width="480" height="1287" alt="Osoba stoi na szczycie z ręką uniesioną do nieba" loading="lazy">
   <svg class="gran" viewBox="0 0 1440 460" preserveAspectRatio="none" aria-hidden="true"><path class="gran-dalej" d="M380 460 700 150 830 262 1010 60 1440 420V460Z"/><path class="gran-blisko" d="M0 460 460 0 655 173 805 98 1240 460Z"/></svg>
   <div class="skala">
     <h2 class="plakat"><i>Dlaczego</i><b>12:12?</b></h2>
@@ -200,28 +208,33 @@
         <img src="media/noc-miasto.webp" width="2000" height="2270" alt="" loading="lazy">
         <img class="swiatla" src="media/noc-swiatla.webp" width="1400" height="1589" alt="" loading="lazy">
       </div>
-      <p class="duzy">Miasto żyje przez cały tydzień. My też.</p>
+      <p class="plakat mytez"><i>Miasto żyje przez cały tydzień.</i> <b>My też.</b></p>
+      <img class="grupa" src="media/w-grupa.webp" width="1535" height="893" alt="Kilkadziesiąt osób z kościoła na wspólnym wyjeździe" loading="lazy">
     </div>
   </div>
   <div class="kafle">
     <a class="kafel szeroki" href="#o-kids" data-otworz="o-kids">
-      <img src="media/dzieci.webp" width="1300" height="866" alt="Dzieci śpiewają z rękami w górze" loading="lazy">
+      <span class="warstwy k-dzieci"><img class="tyl" src="media/w-dzieci-tlo.webp" width="1400" height="933" alt="" loading="lazy">
       <h3>Kids Club</h3>
+      <img class="przod" src="media/w-dzieci.webp" width="1400" height="933" alt="Dzieci śpiewają z rękami w górze" loading="lazy"></span>
       <p>Zajęcia z Biblią, zabawą i plastyką dla dzieci od 4 lat. Za darmo, także dla dzieci spoza naszego kościoła.</p>
     </a>
     <a class="kafel" href="#o-asb" data-otworz="o-asb">
-      <video muted loop playsinline preload="none" poster="media/asb-plakat.webp" data-film-kafla aria-label="Spotkanie ASB: rozmowa w kręgu i otwarta Biblia"><source src="media/asb.mp4" type="video/mp4"></video>
+      <span class="warstwy k-asb"><img class="tyl" src="media/w-asb-tlo.webp" width="720" height="1280" alt="" loading="lazy">
       <h3>ASB we wtorki</h3>
+      <img class="przod" src="media/w-asb.webp" width="720" height="1280" alt="Trzy osoby śmieją się na kanapie podczas spotkania ASB" loading="lazy"></span>
       <p>Akademickie Spotkania Biblijne. Kawa, fragment Biblii, rozmowa, a potem planszówki do późna.</p>
     </a>
     <a class="kafel" href="#o-grupki" data-otworz="o-grupki">
-      <img src="media/dom.webp" width="1300" height="866" alt="Spotkanie w salonie, ludzie siedzą w kręgu" loading="lazy">
+      <span class="warstwy k-dom"><img class="tyl" src="media/w-dom-tlo.webp" width="1400" height="933" alt="" loading="lazy">
       <h3>Grupki domowe</h3>
+      <img class="przod" src="media/w-dom.webp" width="1400" height="933" alt="Spotkanie w salonie, ludzie siedzą w kręgu" loading="lazy"></span>
       <p>Kilka osób w czyimś salonie. Czytamy Biblię, modlimy się i znamy się po imieniu.</p>
     </a>
     <a class="kafel szeroki" href="#o-czas" data-otworz="o-czas">
-      <img src="media/planszowka.webp" width="1300" height="867" alt="Planszówka i herbata przy wspólnym stole" loading="lazy">
+      <span class="warstwy k-gra"><img class="tyl" src="media/w-planszowka-tlo.webp" width="1400" height="933" alt="" loading="lazy">
       <h3>Planszówki, sport, wyjazdy</h3>
+      <img class="przod" src="media/w-planszowka.webp" width="1400" height="933" alt="Trzy osoby grają w planszówkę przy wspólnym stole" loading="lazy"></span>
       <p>Zwykły czas razem. Dobry początek, jeśli nabożeństwo to na razie za dużo.</p>
     </a>
   </div>
@@ -234,7 +247,7 @@
       <div class="przyciski"><a class="przycisk" href="https://www.youtube.com/channel/UCZ7C2mYJZgB-ztcnJWoyJww">Odcinki na YouTube</a><button class="przycisk obrys" type="button" data-zamknij>Zamknij</button></div></div>
   </dialog>
   <dialog class="karta" id="o-asb" aria-labelledby="t-asb">
-    <img src="media/asb-plakat.webp" width="960" height="540" alt="">
+    <img src="media/asb.webp" width="720" height="1280" alt="">
     <div><h3 id="t-asb">ASB we wtorki</h3>
       <dl><dt>Kiedy</dt><dd>W każdy wtorek</dd><dt>Dla kogo</dt><dd>Studenci i nie tylko</dd><dt>Gdzie</dt><dd>Aktualne miejsce podajemy na Instagramie</dd></dl>
       <p>Zaczynamy od kawy, herbaty i rozmów. Potem dyskutujemy o fragmencie z Biblii. Najwytrwalsi zostają do późna na planszówki.</p>
@@ -292,6 +305,7 @@
       <button class="przycisk obrys" type="button" data-kopiuj="kontakt@kosciolnaskale.pl">Skopiuj e-mail</button>
     </div>
   </div>
+  <img class="przod" src="media/w-trojka.webp" width="1500" height="1000" alt="Trzy osoby uśmiechają się do siebie w rozmowie" loading="lazy">
   <a class="email" href="mailto:kontakt@kosciolnaskale.pl" data-litery data-blisko>kontakt@ kosciolnaskale.pl</a>
 </section>
 

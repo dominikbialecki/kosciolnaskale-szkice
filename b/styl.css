@@ -67,6 +67,7 @@ i{font-style:normal}
 .hero-film{object-fit:cover}
 .hero-scena::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#000c);opacity:var(--zejscie,1)}
 .hero-scena::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:130px;background:linear-gradient(#000b,transparent);opacity:var(--zejscie,1)}
+.hero-ludzie img{position:absolute;z-index:1;left:41vw;bottom:0;width:auto;max-width:none;height:56lvh;transform-origin:50% 100%;transform:translate(calc(var(--e,0)*var(--uciekaj,78vw) + var(--mx,0)*1px),calc(var(--e,0)*30lvh + var(--my,0)*1px)) scale(calc(1 + var(--e,0)*1.4))}
 .hero-dol{position:absolute;z-index:2;left:0;right:0;bottom:calc(100lvh - 100svh);padding:0 var(--brzeg) clamp(20px,3.2vh,34px);display:grid;grid-template-columns:1fr auto;align-items:end;gap:8px 32px}
 .hero h1{font-size:clamp(25px,2.7vw,42px);line-height:1.12;font-weight:800;letter-spacing:-.015em}
 .hero h1 .cienko{font-weight:400}
@@ -77,22 +78,30 @@ i{font-style:normal}
 .hero .przycisk.jasny{--tlo:var(--biel);--pod:var(--pomarancz)}
 
 /* 2. Zaproszenie */
-.zaproszenie{padding-top:var(--odstep)}
-.zaproszenie .plakat{--f:17.1vw;padding:0 var(--brzeg)}
-.zaproszenie .duzy{margin:clamp(24px,3vw,48px) var(--brzeg) clamp(40px,5vw,80px) auto;width:min(48%,34em)}
-.pelne{width:100%;height:min(100svh,66vw);object-fit:cover;object-position:50% 30%}
+.powitanie-scena{--f:min(17.1vw,27svh);--T:calc(98px + var(--f)*.98);--W:max(100vw,calc((100lvh - var(--T))*1.5));position:relative;height:100lvh;overflow:hidden}
+.powitanie-scena .plakat{position:absolute;left:var(--brzeg);right:0;top:98px}
+.powitanie-scena .przod{position:absolute;max-width:none;width:var(--W);height:auto;left:calc((100vw - var(--W))*var(--srodek,.5));top:var(--T)}
+.pokoj{position:absolute;inset:0;overflow:hidden;background:#3a3a3a;color:var(--biel)}
+.pokoj img{position:absolute;max-width:none;width:var(--W);height:var(--W);left:calc((100vw - var(--W))*var(--srodek,.5));top:calc(var(--T) - var(--W)/3);mask-image:linear-gradient(transparent,#000 24%)}
+.zaproszenie>.duzy{margin:clamp(40px,5vw,80px) var(--brzeg) 0 auto;width:min(48%,34em)}
 
 /* 3. Pierwsza wizyta */
 .glowka{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px;align-items:end;padding:var(--odstep) var(--brzeg) clamp(36px,4vw,64px)}
 .glowka>div{display:grid;gap:18px}
 .wizyta .plakat{--f:9.4vw}
-.przebieg{display:grid;grid-template-columns:1fr 1.35fr 1fr;background:var(--czern);color:var(--biel)}
-.przebieg li{display:grid;grid-template-rows:auto auto 1fr}
-.przebieg img{width:100%;height:clamp(300px,36vw,560px);object-fit:cover}
+/* Każdy panel ma trzy warstwy: salę w kolorze panelu, słowo i ludzi */
+.przebieg{display:grid;grid-template-columns:repeat(3,1fr)}
+.przebieg li{--c:var(--czern);position:relative;isolation:isolate;overflow:hidden;height:min(80svh,64vw);display:flex;flex-direction:column;justify-content:flex-end;background:var(--c);color:var(--biel)}
+.przebieg .srodek{--c:var(--pomarancz);color:var(--czern)}
+.przebieg .ostatni{--c:var(--biel);color:var(--czern)}
+.przebieg img{position:absolute;max-width:none;left:var(--lewo,0);top:var(--gora,0);width:var(--szer,100%);height:var(--wys,100%);object-fit:cover;object-position:var(--ox,50%) 50%}
+.przebieg .tyl{z-index:-1}
+.przebieg .przod{z-index:2}
+.przebieg li::after{content:"";position:absolute;z-index:3;inset:45% 0 0;background:linear-gradient(transparent,var(--c) 78%)}
 .przebieg h3,.kafel h3,.krok h3{font-stretch:62%;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:.9}
-.przebieg h3{font-size:clamp(72px,10vw,168px);padding:clamp(18px,1.8vw,28px) var(--brzeg) 0}
-.przebieg p{padding:14px var(--brzeg) clamp(28px,3vw,44px);max-width:32em}
-.przebieg .srodek{background:var(--pomarancz);color:var(--czern)}
+.przebieg h3{position:absolute;z-index:1;left:var(--brzeg);top:9%;font-size:13vw;line-height:.8;white-space:nowrap}
+.przebieg p{position:relative;z-index:4;padding:0 var(--brzeg) clamp(28px,3vw,44px);max-width:32em}
+.przebieg .pierwszy{--ox:42%}.przebieg .srodek{--ox:30%;--gora:-12%}.przebieg .ostatni{--ox:52%}
 .pytania{padding:clamp(40px,5vw,80px) var(--brzeg) 0;margin-left:auto;width:min(100%,62vw)}
 details{border-top:2px solid currentColor}
 details:last-of-type{border-bottom:2px solid currentColor;margin-bottom:32px}
@@ -104,27 +113,34 @@ details p{max-width:36em;padding-bottom:22px;font-size:19px}
 details p+p{margin-top:-10px}
 
 /* 4. Ewangelia: czarno-białe, aż przychodzi Jezus */
-.ewangelia{margin-top:var(--odstep);background:var(--czern);color:var(--biel);position:relative;overflow:clip}
-.ewangelia-tlo{position:sticky;top:0;height:100lvh;overflow:hidden}
-.ewangelia-tlo img{position:absolute;top:0;left:0;width:134%;max-width:none;height:100%;object-fit:cover;object-position:0 22%}
+.ewangelia{isolation:isolate;margin-top:var(--odstep);background:var(--czern);color:var(--biel);position:relative;overflow:clip}
+/* Para stoi w osobnej warstwie nad tekstem, więc słowa przechodzą za nią */
+.ewangelia{--zw:max(136vw,217lvh);--zh:calc(var(--zw)/1.598);--zx:calc(60vw - var(--zw)*.518);--zy:calc(101lvh - var(--zh)*.767);display:grid}
+.ewangelia>*{grid-area:1/1;min-width:0}
+.ewangelia-tlo,.ewangelia-przod{position:sticky;top:0;height:100lvh;overflow:hidden;align-self:start}
+.ewangelia-przod{z-index:1;pointer-events:none}
+.krok>:is(p,a){position:relative;z-index:2}
+.ewangelia-przod canvas{position:absolute;left:0;top:0;transform-origin:50% 100%}
+.ewangelia-tlo img{position:absolute;left:var(--zx);top:var(--zy);width:var(--zw);height:var(--zh);max-width:none}
 .szare{filter:grayscale(1) contrast(1.1) brightness(.62)}
 .kolor{opacity:var(--barwa,0);filter:brightness(.9)}
 .ewangelia-tlo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000b,#0000 62%)}
-.ewangelia-tresc{position:relative;margin-top:-100lvh}
+.ewangelia-tresc{position:relative}
 .krok{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:20px;padding:96px var(--brzeg) clamp(36px,7vh,80px)}
 .krok.wstep .plakat{--f:13vw}
-.krok h3{font-size:clamp(64px,min(11vw,22svh),190px);max-width:5.2em;text-wrap:balance}
+.krok h3{font-size:clamp(64px,min(13.4vw,24svh),260px);max-width:5.4em;text-wrap:balance}
 .krok p:not(.robocze){font-size:clamp(20px,1.9vw,29px);line-height:1.36;max-width:24em}
 .krok .przycisk,.posluchaj .przycisk{--tlo:var(--pomarancz);--napis:var(--czern);--pod:var(--biel)}
 
 /* 5. Nazwa i godzina: logo powiększone do całej sekcji */
 .nazwa{background:var(--pomarancz)}
 .niebo,.skala{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px;align-items:start;padding:var(--odstep) var(--brzeg) 0}
-.niebo{position:relative;z-index:1}
+.niebo{position:relative}
+.reka{position:relative;z-index:1;display:block;width:auto;height:27vw;margin:-15vw 0 -8vw 26.8vw;filter:drop-shadow(.2vw 0 0 var(--pomarancz)) drop-shadow(-.2vw 0 0 var(--pomarancz)) drop-shadow(0 -.2vw 0 var(--pomarancz))}
 .nazwa .plakat{--f:15vw}
 .opis{display:grid;gap:20px;justify-items:start}
 .niebo .opis{padding-top:1.4vw}
-.gran{display:block;width:100%;height:32vw;margin-top:clamp(24px,3vw,56px)}
+.gran{position:relative;z-index:2;display:block;width:100%;height:32vw}
 .skala{background:var(--czern);color:var(--biel);padding-top:clamp(24px,3vw,48px);padding-bottom:clamp(24px,4vw,64px);margin-top:-1px}
 .skala .plakat b{color:var(--pomarancz)}
 /* 6. W co wierzymy */
@@ -136,13 +152,23 @@ details p+p{margin-top:-10px}
 
 /* 7. W tygodniu */
 .kafle{display:grid;grid-template-columns:repeat(12,1fr);background:var(--czern);color:var(--biel)}
-.kafel{grid-column:span 5;display:grid;grid-template-rows:auto auto 1fr;text-decoration:none;transition:background .2s,color .2s;overflow:hidden}
+.kafel{grid-column:span 5;display:grid;grid-template-rows:auto 1fr;text-decoration:none;transition:background .2s,color .2s;overflow:hidden}
 .kafel.szeroki{grid-column:span 7}
-.kafel img,.kafel video{width:100%;height:clamp(260px,38vw,600px);object-fit:cover}
-.kafel h3{font-size:clamp(50px,6.2vw,108px);padding:clamp(18px,1.8vw,28px) var(--brzeg) 0}
-.kafel p{padding:12px var(--brzeg) clamp(28px,3vw,44px);max-width:34em}
+.warstwy{position:relative;display:block;height:clamp(320px,46vw,760px);overflow:hidden;isolation:isolate}
+.warstwy img{position:absolute;max-width:none;left:0;top:var(--gora,0);width:100%;height:var(--wys,100%);object-fit:cover;object-position:var(--ox,50%) var(--oy,50%)}
+.warstwy h3{position:absolute;left:var(--brzeg);right:0;top:calc(var(--brzeg)*.9);font-size:var(--f,9vw);line-height:.84}
+.warstwy .przod{transform-origin:50% 100%}
+.k-dzieci{--f:13.4vw}.k-asb{--f:10.6vw;--oy:14%}.k-dom{--f:10.2vw;--ox:8%;--gora:10%}.k-gra{--f:8.4vw;--gora:20%}
+.warstwy .tyl{mask-image:linear-gradient(transparent,#000 34%)}
+.kafel p{padding:20px var(--brzeg) clamp(28px,3vw,44px);max-width:34em}
 @media(hover:hover){.kafel:hover{background:var(--pomarancz);color:var(--czern)}}
 .kafel:focus-visible{outline-offset:-6px;background:var(--pomarancz);color:var(--czern)}
+
+@media(hover:hover){
+  .warstwy img,.warstwy h3{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  .kafel:hover .przod{transform:translate(calc(var(--mx,0)*9px),calc(var(--my,0)*4px)) scale(1.045)}
+  .kafel:hover h3{transform:translate(calc(var(--mx,0)*-12px),calc(var(--my,0)*-8px))}
+}
 
 /* 8. Posłuchaj */
 .posluchaj{padding:var(--odstep) var(--brzeg)}
@@ -164,7 +190,11 @@ details p+p{margin-top:-10px}
 
 /* 9. Pytanie */
 .pytanie{background:var(--pomarancz);padding:var(--odstep) var(--brzeg) clamp(24px,3vw,48px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px 48px;align-items:end}
-.pytanie .plakat{--f:11.2vw}
+.pytanie{position:relative;overflow:clip}
+.pytanie .plakat{--f:15.4vw;grid-column:1/-1}
+.pytanie .opis{position:relative;z-index:2;width:min(100%,33vw);margin-top:-1vw}
+.pytanie .przod{position:absolute;z-index:1;right:0;bottom:calc(8.05vw + clamp(24px,3vw,48px) + 1.4vw + 4px);width:62vw;height:auto}
+.pytanie .email{position:relative;z-index:2;border-top:4px solid;padding-top:1.4vw;margin-top:0}
 .pytanie .przycisk{--pod:var(--biel)}
 .email{grid-column:1/-1;font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:8.05vw;line-height:1;letter-spacing:-.012em;text-decoration:none;white-space:nowrap;margin-top:clamp(16px,3vw,56px)}
 @media(hover:hover){.email:hover{color:var(--biel)}}
@@ -200,30 +230,34 @@ details p+p{margin-top:-10px}
   .hero-dol{grid-template-columns:1fr;gap:6px}
   .hero .przyciski{grid-column:1;grid-row:auto;margin-top:8px;flex-wrap:nowrap}
   .hero .przycisk{flex:1 1 auto;padding:0 12px;font-size:16px;min-height:52px}
-  .zaproszenie .plakat{--f:22vw}
-  .zaproszenie .duzy{width:auto;margin-left:var(--brzeg)}
-  .pelne{height:78vw}
+  .powitanie-scena{--f:22.2vw;--W:178vw;--T:calc(100lvh - var(--W)/1.5);--srodek:.46}
+  .powitanie-scena .plakat{top:calc(var(--T) - var(--f)*1.9)}
+  .powitanie-scena b>span{display:block}
+  .zaproszenie>.duzy{width:auto;margin-left:var(--brzeg)}
   .glowka,.niebo,.skala,.pytanie,.kazania{grid-template-columns:minmax(0,1fr)}
   .wizyta .plakat{--f:21.5vw}
   .przebieg{grid-template-columns:1fr}
-  .przebieg img{height:66vw}
-  .przebieg h3{font-size:24vw}
+  .przebieg li{height:125vw}
+  .przebieg h3{font-size:40vw}
   .pytania{width:100%}
   .pytania .przycisk{width:100%}
-  .ewangelia-tlo img{width:100%;height:72svh;object-position:48% 30%}
-  .ewangelia-tlo::after{background:linear-gradient(#0000 20%,#000 66%)}
   .krok.wstep .plakat{--f:17.6vw}
   .krok h3{font-size:min(19vw,15svh)}
   .nazwa .plakat{--f:22.8vw}
-  .gran{height:54vw;margin-top:12px}
+  .gran{height:54vw}
+  .reka{height:62vw;margin:12px 0 -20vw 20vw}
   .wiara .plakat{--f:18.8vw}
   .wyznanie li{font-size:10.6vw;padding:.28em 0 .2em}
   .pod .robocze{margin:8px 0 0;width:100%}
   .kafle{display:block}
-  .kafel img,.kafel video{height:66vw}
-  .kafel h3{font-size:15vw}
+  .warstwy{height:96vw}
+  .k-dzieci{--f:25vw;--ox:44%}.k-asb{--f:22vw}.k-dom{--f:20vw}.k-gra{--f:16.4vw;--ox:22%;--gora:36%}
   .posluchaj .plakat{--f:16.4vw}
-  .pytanie .plakat{--f:21vw}
+  .pytanie{gap:0}
+  .pytanie .plakat{--f:24.5vw}
+  .pytanie .przod{position:relative;right:auto;bottom:auto;width:118vw;max-width:none;margin:-11vw 0 0 -9vw}
+  .pytanie .opis{order:1}.pytanie .email{order:2}
+  .pytanie .opis{width:100%;margin:0;border-top:4px solid;padding:24px 0 36px}
   .email{white-space:normal;font-size:11.9vw;line-height:.92}
   .mapa{display:flex;flex-direction:column-reverse}
   .adres{position:static;width:100%;background:none;color:var(--biel);padding-top:40px}
@@ -263,13 +297,17 @@ details p+p{margin-top:-10px}
 .miasto{--W:max(100vw,118lvh);--H:calc(var(--W)*1.325);background:var(--czern);color:var(--biel)}
 .miasto-scena{position:relative;height:100lvh;overflow:hidden}
 .noc-niebo{position:absolute;inset:0;background:linear-gradient(#1d1d1d,#3b3b3b 62%,#333)}
-.miasto .plakat{--f:min(18vw,21lvh);position:absolute;left:var(--brzeg);top:calc(var(--H)*.244);transform:translateY(-100%);line-height:.82;padding-bottom:.06em}
+.miasto h2{--f:min(18vw,21lvh);position:absolute;left:var(--brzeg);top:calc(var(--H)*.244);transform:translateY(-100%);line-height:.82;padding-bottom:.06em}
 .panorama{position:absolute;top:0;left:calc((100vw - var(--W))*.42);width:var(--W);height:var(--H)}
 .panorama img{position:absolute;left:0;top:14.34%;width:100%;height:85.66%;max-width:none}
 .panorama .swiatla{mix-blend-mode:screen;mask:url(media/noc-miasto.webp) 0 0/100% 100%}
-.miasto .duzy{position:absolute;left:var(--brzeg);bottom:calc(clamp(22px,4vh,44px) + 100lvh - 100svh);font-size:clamp(28px,3.4vw,56px);font-weight:800;line-height:1.08;letter-spacing:-.02em}
+.miasto{--gw:min(78vw,112svh);--gh:calc(var(--gw)*.582)}
+.grupa{position:absolute;z-index:3;width:var(--gw);height:auto;max-width:none;left:calc((100vw - var(--gw))*.5);bottom:calc(var(--gh)*-.1 + 100lvh - 100svh)}
+.mytez{--f:min(27vw,calc(47svh - 80px));position:absolute;z-index:2;left:0;right:0;text-align:center;bottom:calc(var(--gh)*.66 + 100lvh - 100svh);line-height:.8;white-space:nowrap}
+.mytez i{font-size:min(5.2vw,9svh);font-weight:500;line-height:1.1;letter-spacing:0;margin-bottom:calc(var(--f)*.2);white-space:normal}
+.panorama::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 30%,#000 42%);opacity:.56}
+@media(min-aspect-ratio:1/1){.miasto-scena{height:142lvh}}
 .miasto-scena::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#000d)}
-.miasto .duzy{z-index:1}
 
 /* Karta ze szczegółami */
 .karta{border:0;padding:0;width:100%;max-width:none;height:100dvh;max-height:none;background:var(--pomarancz);color:var(--czern);overflow:auto}
@@ -303,8 +341,13 @@ html:has(.karta[open]){overflow:hidden}
 .trasa{stroke:var(--pomarancz);stroke-width:9}
 .cel{fill:none;stroke:var(--pomarancz);stroke-width:5}
 
-@media(min-width:761px) and (max-aspect-ratio:1/1){
-  .ewangelia-tlo img{object-position:48% 22%}
+@media(max-aspect-ratio:1/1){
+  .ewangelia{--zw:max(250vw,132lvh);--zx:calc(50vw - var(--zw)*.629);--zy:calc(52lvh - var(--zh)*.767)}
+  .ewangelia-tlo::after{background:linear-gradient(#0000 30%,#000 58%)}
+}
+
+@media(max-aspect-ratio:4/5){
+  .hero-ludzie img{--uciekaj:190vw;left:auto;right:-4vw;height:58lvh}
 }
 
 @media(min-width:761px){
@@ -312,7 +355,10 @@ html:has(.karta[open]){overflow:hidden}
 }
 
 @media(max-width:760px){
-  .miasto .plakat{--f:19.8vw;top:calc(var(--H)*.228)}
+  .miasto{--gw:150vw}
+  .mytez{--f:33.5vw;bottom:calc(var(--gh)*.7 + 100lvh - 100svh)}
+  .mytez i{font-size:10vw;padding:0 6vw}
+  .miasto h2{--f:19.8vw;top:calc(var(--H)*.228)}
   .mapa svg{height:88vw}
   .karta[open]{display:block}
   .karta>img{position:static;height:56vw}
@@ -334,19 +380,22 @@ html:has(.karta[open]){overflow:hidden}
 @media(prefers-reduced-motion:no-preference){
   .postep{animation:pasek linear both;animation-timeline:scroll(root)}
 
-  /* zdjęcie otwiera się z kropki dwukropka */
-  .okno{view-timeline:--okno}
-  .okno img{animation:otworz cubic-bezier(.5,0,.3,1) both;animation-timeline:--okno;animation-range:entry 8% cover 46%}
+  /* ludzie wstają przed napisem, a sala otwiera się za nimi z kropki dwukropka */
+  .powitanie{height:250lvh;view-timeline:--powitanie}
+  .powitanie-scena{position:sticky;top:0}
+  .powitanie-scena .przod{transform-origin:50% 100%;animation:wstan cubic-bezier(.2,.7,.3,1) both,blizej linear forwards;animation-timeline:--powitanie,--powitanie;animation-range:entry 35% contain 24%,contain 26% contain 100%}
+  .pokoj{animation:otworz cubic-bezier(.6,0,.3,1) both;animation-timeline:--powitanie;animation-range:contain 26% contain 72%}
 
-  /* niedziela: przewijanie w dół przesuwa dzień w bok */
+  /* niedziela: przewijanie w dół przesuwa dzień w bok, a słowo jedzie wolniej niż ludzie przed nim */
   .niedziela{height:340lvh;view-timeline:--niedziela}
   .niedziela-scena{position:sticky;top:0;height:100lvh;overflow:hidden;background:var(--czern)}
-  .przebieg{display:flex;width:300vw;height:100%;background:none;animation:tasma linear both;animation-timeline:--niedziela;animation-range:contain}
-  .przebieg li{position:relative;flex:none;width:100vw;height:100%;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--czern);padding:96px 0 calc(clamp(48px,8vh,84px) + 100lvh - 100svh)}
-  .przebieg li:last-child{background:var(--biel);color:var(--czern)}
-  .przebieg img{position:absolute;top:0;right:0;width:62vw;height:100%;object-fit:cover;animation:zdjecie linear both;animation-timeline:--niedziela;animation-range:contain}
-  .przebieg h3{position:relative;z-index:1;font-size:min(20vw,44svh);line-height:.8;padding-top:0;white-space:nowrap}
-  .przebieg p{position:relative;z-index:1;width:38vw;max-width:27em;font-size:clamp(19px,1.6vw,25px);line-height:1.4;padding-bottom:0;padding-top:26px}
+  .przebieg{display:flex;width:300vw;height:100%;animation:tasma linear both;animation-timeline:--niedziela;animation-range:contain}
+  .przebieg li{flex:none;width:100vw;height:100%;padding-bottom:calc(clamp(36px,6vh,64px) + 100lvh - 100svh)}
+  .przebieg h3{font-size:min(31vw,58svh);top:calc(64px + 4svh);animation:slowo linear both;animation-timeline:--niedziela;animation-range:contain}
+  .przebieg p{width:40vw;max-width:27em;font-size:clamp(19px,1.6vw,25px);line-height:1.4;padding-bottom:0}
+  .przebieg .pierwszy{--n:0;--lewo:19vw;--ox:0%}.przebieg .srodek{--n:1;--lewo:26vw;--gora:-6%;--wys:112%;--ox:0%}.przebieg .ostatni{--n:2;--lewo:27vw;--ox:0%}
+  .przebieg .ostatni .przod{mask-image:linear-gradient(90deg,transparent,#000 4vw)}
+  .przebieg li::before{content:"";position:absolute;z-index:0;inset:0 auto 0 0;width:calc(var(--lewo) + 24vw);background:linear-gradient(90deg,var(--c) var(--lewo),transparent)}
   .os{position:absolute;left:0;bottom:calc(100lvh - 100svh);height:10px;width:100%;background:var(--czern)}
   .os::after{content:"";position:absolute;inset:0;background:var(--pomarancz);border-right:10px solid var(--biel);animation:os linear both;animation-timeline:--niedziela;animation-range:contain}
 
@@ -360,6 +409,8 @@ html:has(.karta[open]){overflow:hidden}
   .ewangelia-tresc{padding-bottom:70lvh}
   .nazwa{view-timeline:--nazwa;position:relative;z-index:1;margin-top:-70lvh;animation:wschod linear backwards;animation-timeline:--nazwa;animation-range:entry 0% entry 100%}
   .niebo{animation:zapal linear both;animation-timeline:--nazwa;animation-range:entry 50% entry 78%}
+  .niebo h2{animation:tonie linear both;animation-timeline:view();animation-range:contain 60% exit 100%}
+  .reka{animation:gran-blisko linear both;animation-timeline:view();animation-range:entry 0% cover 55%}
   .gran{view-timeline:--gran;overflow:visible}
   .gran-dalej{animation:gran-dalej linear both;animation-timeline:--gran;animation-range:entry 0% cover 70%}
   .gran-blisko{animation:gran-blisko linear both;animation-timeline:--gran;animation-range:entry 0% cover 45%}
@@ -368,15 +419,18 @@ html:has(.karta[open]){overflow:hidden}
   .wyznanie li{view-timeline:--li;animation:stwardniej linear both;animation-timeline:--li;animation-range:entry 60% cover 40%}
 
   /* noc */
-  .miasto{height:270lvh;view-timeline:--miasto}
-  .miasto-scena{position:sticky;top:0}
-  .miasto .plakat{animation:wzejdz cubic-bezier(.2,.7,.3,1) both,zajdz linear forwards;animation-timeline:--miasto,--miasto;animation-range:entry 45% contain 10%,contain 14% contain 90%}
-  .panorama{animation:przelot cubic-bezier(.4,0,.5,1) both;animation-timeline:--miasto;animation-range:contain 12% contain 92%}
-  .swiatla{animation:zapal linear both;animation-timeline:--miasto;animation-range:contain 10% contain 66%}
-  .miasto .duzy{animation:zapal linear both;animation-timeline:--miasto;animation-range:contain 72% contain 90%}
+  .miasto{height:320lvh;view-timeline:--miasto}
+  .miasto-scena{position:sticky;top:0;height:100lvh}
+  .miasto h2{animation:wzejdz cubic-bezier(.2,.7,.3,1) both,zajdz linear forwards;animation-timeline:--miasto,--miasto;animation-range:entry 45% contain 10%,contain 12% contain 74%}
+  .panorama{animation:przelot cubic-bezier(.4,0,.5,1) both;animation-timeline:--miasto;animation-range:contain 10% contain 74%}
+  .swiatla{animation:zapal linear both;animation-timeline:--miasto;animation-range:contain 8% contain 52%}
+  .panorama::after{background:#000;animation:przyciemnij linear both;animation-timeline:--miasto;animation-range:contain 46% contain 70%}
+  .mytez{animation:wejdz cubic-bezier(.2,.7,.3,1) both;animation-timeline:--miasto;animation-range:contain 50% contain 78%}
+  .grupa{animation:wejdz cubic-bezier(.2,.7,.3,1) both;animation-timeline:--miasto;animation-range:contain 54% contain 90%}
 
-  .kafel img,.kafel video{animation:oddal linear both;animation-timeline:view();animation-range:cover}
-  .kafel{overflow:clip}
+  /* tytuł kafla wychodzi zza ludzi wolniej niż zdjęcie */
+  .warstwy{view-timeline:--kafel}
+  .warstwy h3{animation:wynurz linear both;animation-timeline:--kafel;animation-range:entry 10% cover 62%}
 
   /* mapa kładzie się na stole */
   .mapa{view-timeline:--mapa;perspective:1100px}
@@ -385,9 +439,8 @@ html:has(.karta[open]){overflow:hidden}
 }
 @keyframes pasek{from{scale:0 1}to{scale:1 1}}
 @keyframes os{from{right:calc(100% - 10px)}to{right:0}}
-@keyframes otworz{from{clip-path:inset(34% 45% 34% 45%);scale:1.35}to{clip-path:inset(0);scale:1}}
+@keyframes otworz{from{clip-path:inset(66% 50% 34% 50%)}to{clip-path:inset(0)}}
 @keyframes tasma{0%,9%{transform:none}42%,56%{transform:translateX(-100vw)}90%,100%{transform:translateX(-200vw)}}
-@keyframes zdjecie{from{object-position:22% 50%}to{object-position:78% 50%}}
 @keyframes zbuduj{from{translate:0 .7em;font-weight:100;opacity:0}to{translate:0 0;font-weight:900;opacity:1}}
 @keyframes odejdz{from{translate:0 0;rotate:0deg;opacity:1}to{translate:var(--x) var(--y);rotate:var(--r);opacity:0}}
 @keyframes przyjdz{from{translate:var(--x) var(--y);rotate:var(--r);opacity:0}to{translate:0 0;rotate:0deg;opacity:1}}
@@ -399,20 +452,37 @@ html:has(.karta[open]){overflow:hidden}
 @keyframes zajdz{to{transform:translateY(calc(-100% - (var(--H) - 100lvh)*.62))}}
 @keyframes przelot{to{transform:translateY(calc(100lvh - var(--H)))}}
 @keyframes zapal{from{opacity:0}to{opacity:1}}
-@keyframes oddal{from{scale:1.16}to{scale:1}}
+@keyframes wynurz{from{translate:0 13vw}to{translate:0 0}}
+@keyframes wejdz{from{translate:0 110lvh}to{translate:0 0}}
+@keyframes przyciemnij{from{opacity:0}to{opacity:.56}}
+@keyframes tonie{to{translate:0 15vw}}
+@keyframes slowo{0%,9%{translate:calc(var(--n)*-24vw) 0}42%,56%{translate:calc((1 - var(--n))*24vw) 0}90%,100%{translate:calc((2 - var(--n))*24vw) 0}}
+@keyframes wstan{from{translate:0 56%}to{translate:0 0}}
+@keyframes blizej{to{scale:1.05}}
 @keyframes poloz{from{transform:rotateX(52deg) scale(1.3)}to{transform:none}}
 
-@media(max-width:760px){
+@media(max-width:760px),(max-aspect-ratio:1/1){
 @supports ((animation-timeline:scroll()) and (animation-range:0% 100%)){
 @media(prefers-reduced-motion:no-preference){
-  .przebieg img{width:100vw;height:58%;bottom:auto}
-  .przebieg h3{font-size:30vw}
-  .przebieg p{width:100vw;font-size:18px;padding-top:18px;min-height:9.5em}
+  .przebieg h3{font-size:43vw;top:13svh}
+  .przebieg p{width:100vw;font-size:18px;min-height:7.5em}
+  .przebieg li::before{display:none}
+  .przebieg .ostatni .przod{mask-image:none}
+  .przebieg li::after{background:linear-gradient(transparent,var(--c) 66%)}
+  .przebieg .pierwszy{--lewo:0;--gora:10svh;--wys:72svh;--ox:46%}.przebieg .srodek{--lewo:0;--gora:-9svh;--wys:86svh;--ox:32%}.przebieg .ostatni{--lewo:0;--gora:7svh;--wys:74svh;--ox:50%}
+  .niebo h2{animation:none}
+  .krok>:is(p,a){animation:przygas linear reverse both;animation-timeline:view();animation-range:cover 46% cover 58%}
   .wyznanie li{animation:przygas linear both;animation-timeline:--li;animation-range:entry 60% cover 34%}
 }
 }
 }
 @keyframes przygas{from{opacity:.14}to{opacity:1}}
+
+@media(max-width:380px){
+  .hero h1{font-size:22px}
+  .najblizsza{font-size:15px}
+  .hero .przycisk{font-size:15px;padding:0 8px}
+}
 
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

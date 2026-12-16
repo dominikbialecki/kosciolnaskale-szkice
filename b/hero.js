@@ -72,7 +72,7 @@ export function hero(sekcja, spokojnie) {
   function rysuj() {
     czeka = false; if (!gotowe) return;
     const p = postep(), e = p * p * (3 - 2 * p);
-    scena.style.setProperty('--zejscie', Math.max(0, (p - .35) / .65));
+    scena.style.setProperty('--zejscie', Math.max(0, (p - .35) / .65)); scena.style.setProperty('--e', e.toFixed(4));
     plotno.hidden = p >= 1; if (p >= 1) return;
     let czas = start ? performance.now() - start : 0;
     if (spokojnie.matches || p > .02) { start ||= 1; czas = 1e9; }
@@ -105,6 +105,7 @@ export function hero(sekcja, spokojnie) {
   scena.addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse') return;
     kursor.cx = e.clientX; kursor.cy = e.clientY;
+    scena.style.setProperty('--mx', ((.5 - e.clientX / w) * 26).toFixed(1)); scena.style.setProperty('--my', ((1 - e.clientY / h) * 10).toFixed(1));
     if (kursor.r < .02) { kursor.x = e.clientX; kursor.y = e.clientY; }
     kursor.cel = e.target.closest('a,button') ? 0 : 1; zaplanuj();
   });

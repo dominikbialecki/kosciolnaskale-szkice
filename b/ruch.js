@@ -34,11 +34,11 @@ $$('.menu-tel a').forEach((a) => a.addEventListener('click', () => $('#menu-tel'
 
 /* „Każdy jest”: każda litera ma inną grubość, a przewijanie przesuwa przez nie falę */
 (() => {
-  const el = $('[data-fala]'), litery = $$('.l', el);
+  const el = $('[data-fala]'), kopie = $$('[data-fala]').map((e) => $$('.l', e));
   const licz = () => {
     const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
     const faza = (innerHeight - r.top) / innerHeight * 7;
-    litery.forEach((l, i) => { l.style.fontWeight = Math.round(440 + 340 * Math.sin(i * .95 - faza)); });
+    for (const litery of kopie) litery.forEach((l, i) => { l.style.fontWeight = Math.round(440 + 340 * Math.sin(i * .95 - faza)); });
   };
   if (spokojnie.matches) return;
   addEventListener('scroll', licz, { passive: true }); licz();
@@ -66,9 +66,12 @@ $$('.menu-tel a').forEach((a) => a.addEventListener('click', () => $('#menu-tel'
   new IntersectionObserver(([x], o) => { if (x.isIntersecting) { fala(); o.disconnect(); } }, { threshold: .6 }).observe(el);
 })();
 
-/* Film w kaflu gra tylko, gdy go widać */
-$$('[data-film-kafla]').forEach((v) =>
-  new IntersectionObserver(([x]) => x.isIntersecting && !spokojnie.matches ? v.play().catch(() => {}) : v.pause(), { threshold: .25 }).observe(v));
+/* Kursor przechyla kafel: ludzie idą za nim, tytuł w drugą stronę */
+if (matchMedia('(hover: hover)').matches && !spokojnie.matches) for (const k of $$('.kafel')) {
+  const ustaw = (x, y) => { k.style.setProperty('--mx', x.toFixed(3)); k.style.setProperty('--my', y.toFixed(3)); };
+  k.addEventListener('pointermove', (e) => { const r = k.getBoundingClientRect(); ustaw((e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1); });
+  k.addEventListener('pointerleave', () => ustaw(0, 0));
+}
 
 /* Kafel rozwija się w kartę ze szczegółami: to samo zdjęcie i ten sam tytuł przechodzą na nowe miejsce */
 (() => {
