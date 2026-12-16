@@ -1,0 +1,422 @@
+@font-face{font-family:Archivo;src:url(fonty/archivo-latin.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Archivo;src:url(fonty/archivo-latin-ext.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;
+  unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+
+:root{
+  --czern:#000; --biel:#fff; --pomarancz:#fbad48; /* pomarańcz z logo */
+  --szary:#6b6b6b;
+  --brzeg:clamp(16px,2vw,32px);
+  --odstep:clamp(72px,9vw,150px);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--biel);color:var(--czern);font:400 18px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul,blockquote{margin:0;padding:0}
+ol,ul{list-style:none}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+i{font-style:normal}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.ukryte{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pomin{position:fixed;left:8px;top:-60px;z-index:99;background:var(--biel);color:var(--czern);padding:10px 16px}
+.pomin:focus{top:8px}
+
+/* Nagłówek plakatowy: cienko i grubo, jak w logo */
+.plakat{font-stretch:62%;text-transform:uppercase;line-height:.84;letter-spacing:-.012em;font-size:var(--f,12vw);font-kerning:normal}
+.plakat i,.plakat b{display:block}
+.plakat i{font-weight:200}
+.plakat b{font-weight:900}
+.duzy{font-size:clamp(20px,1.75vw,27px);line-height:1.38;max-width:34em;text-wrap:pretty}
+.robocze{font-size:14px;line-height:1.4;padding-left:20px;position:relative;opacity:.72}
+.robocze::before{content:"";position:absolute;left:0;top:.28em;width:11px;height:11px;border:1.5px dashed currentColor}
+
+.przyciski,.kanaly{display:flex;flex-wrap:wrap;gap:10px}
+.przycisk{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border:0;background:var(--tlo,var(--czern));color:var(--napis,var(--biel));
+  font:700 17px/1.1 Archivo,sans-serif;text-decoration:none;cursor:pointer;transition:background .18s,color .18s}
+.przycisk.jasny{--tlo:var(--biel);--napis:var(--czern)}
+.przycisk.obrys{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+@media(hover:hover){.przycisk:hover{background:var(--pod,var(--pomarancz));color:var(--podnapis,var(--czern))}}
+
+/* Pasek */
+.pasek{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:stretch;gap:28px;height:64px;padding-left:var(--brzeg);color:var(--biel);transition:background .25s}
+.pasek.pelny{background:var(--czern)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-stretch:62%;text-transform:uppercase;font-size:21px;line-height:.92}
+.logo svg{width:42px;height:42px}
+.logo i,.logo b{display:block}
+.logo i{font-weight:300}.logo b{font-weight:900}
+.wzory{position:absolute}
+.znak-niebo{fill:var(--pomarancz)}
+.znak-linia{fill:none;stroke:currentColor;stroke-width:73;stroke-miterlimit:8}
+.menu{display:flex;align-items:center;gap:26px;margin-left:auto;margin-right:var(--brzeg);font-size:16px;font-weight:600}
+.menu a{text-decoration:none;padding:8px 0}
+@media(hover:hover){.menu a:hover{box-shadow:0 2px 0 currentColor}}
+.godzina{display:none;align-items:center;gap:12px;padding:0 var(--brzeg) 0 18px;background:var(--pomarancz);color:var(--czern);text-decoration:none;font-size:14px;font-weight:600;line-height:1.15;white-space:nowrap}
+.pelny .godzina{display:flex}
+.pelny .menu{margin-right:0}
+.godzina b{font-stretch:62%;font-weight:900;font-size:38px;letter-spacing:-.01em}
+.menu-otworz,.menu-zamknij{display:none;border:0;background:none;color:inherit;font:700 17px/1 Archivo,sans-serif;padding:0 var(--brzeg);min-height:48px;cursor:pointer}
+.menu-tel{border:0;padding:80px var(--brzeg) 32px;width:100%;height:100dvh;max-width:none;max-height:none;background:var(--pomarancz);color:var(--czern)}
+.menu-tel a{display:block;font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:min(15.5vw,10.6dvh);line-height:1;text-decoration:none;letter-spacing:-.01em}
+.menu-tel .menu-zamknij{display:block;position:absolute;top:8px;right:0}
+
+/* 1. Hero */
+.hero{height:210svh;background:var(--czern);color:var(--biel)}
+.hero-scena{position:sticky;top:0;height:100lvh;overflow:hidden}
+.hero-film,.hero-okno{position:absolute;inset:0;width:100%;height:100%}
+.hero-film{object-fit:cover}
+.hero-scena::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#000c);opacity:var(--zejscie,1)}
+.hero-scena::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:130px;background:linear-gradient(#000b,transparent);opacity:var(--zejscie,1)}
+.hero-dol{position:absolute;z-index:2;left:0;right:0;bottom:calc(100lvh - 100svh);padding:0 var(--brzeg) clamp(20px,3.2vh,34px);display:grid;grid-template-columns:1fr auto;align-items:end;gap:8px 32px}
+.hero h1{font-size:clamp(25px,2.7vw,42px);line-height:1.12;font-weight:800;letter-spacing:-.015em}
+.hero h1 .cienko{font-weight:400}
+.najblizsza{grid-row:2;font-size:17px}
+.najblizsza:empty{display:none}
+.hero .przyciski{grid-column:2;grid-row:1/3}
+.hero .przycisk{--tlo:var(--pomarancz);--napis:var(--czern);--pod:var(--biel)}
+.hero .przycisk.jasny{--tlo:var(--biel);--pod:var(--pomarancz)}
+
+/* 2. Zaproszenie */
+.zaproszenie{padding-top:var(--odstep)}
+.zaproszenie .plakat{--f:17.1vw;padding:0 var(--brzeg)}
+.zaproszenie .duzy{margin:clamp(24px,3vw,48px) var(--brzeg) clamp(40px,5vw,80px) auto;width:min(48%,34em)}
+.pelne{width:100%;height:min(100svh,66vw);object-fit:cover;object-position:50% 30%}
+
+/* 3. Pierwsza wizyta */
+.glowka{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px;align-items:end;padding:var(--odstep) var(--brzeg) clamp(36px,4vw,64px)}
+.glowka>div{display:grid;gap:18px}
+.wizyta .plakat{--f:9.4vw}
+.przebieg{display:grid;grid-template-columns:1fr 1.35fr 1fr;background:var(--czern);color:var(--biel)}
+.przebieg li{display:grid;grid-template-rows:auto auto 1fr}
+.przebieg img{width:100%;height:clamp(300px,36vw,560px);object-fit:cover}
+.przebieg h3,.kafel h3,.krok h3{font-stretch:62%;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:.9}
+.przebieg h3{font-size:clamp(72px,10vw,168px);padding:clamp(18px,1.8vw,28px) var(--brzeg) 0}
+.przebieg p{padding:14px var(--brzeg) clamp(28px,3vw,44px);max-width:32em}
+.przebieg .srodek{background:var(--pomarancz);color:var(--czern)}
+.pytania{padding:clamp(40px,5vw,80px) var(--brzeg) 0;margin-left:auto;width:min(100%,62vw)}
+details{border-top:2px solid currentColor}
+details:last-of-type{border-bottom:2px solid currentColor;margin-bottom:32px}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;font-size:clamp(22px,2vw,30px);font-weight:700;line-height:1.15}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:22px;height:22px;background:linear-gradient(currentColor,currentColor) 50%/100% 4px no-repeat,linear-gradient(currentColor,currentColor) 50%/4px 100% no-repeat;transition:rotate .2s}
+details[open] summary::after{background-size:100% 4px,0 0}
+details p{max-width:36em;padding-bottom:22px;font-size:19px}
+details p+p{margin-top:-10px}
+
+/* 4. Ewangelia: czarno-białe, aż przychodzi Jezus */
+.ewangelia{margin-top:var(--odstep);background:var(--czern);color:var(--biel);position:relative;overflow:clip}
+.ewangelia-tlo{position:sticky;top:0;height:100lvh;overflow:hidden}
+.ewangelia-tlo img{position:absolute;top:0;left:0;width:134%;max-width:none;height:100%;object-fit:cover;object-position:0 22%}
+.szare{filter:grayscale(1) contrast(1.1) brightness(.62)}
+.kolor{opacity:var(--barwa,0);filter:brightness(.9)}
+.ewangelia-tlo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000b,#0000 62%)}
+.ewangelia-tresc{position:relative;margin-top:-100lvh}
+.krok{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:20px;padding:96px var(--brzeg) clamp(36px,7vh,80px)}
+.krok.wstep .plakat{--f:13vw}
+.krok h3{font-size:clamp(64px,min(11vw,22svh),190px);max-width:5.2em;text-wrap:balance}
+.krok p:not(.robocze){font-size:clamp(20px,1.9vw,29px);line-height:1.36;max-width:24em}
+.krok .przycisk,.posluchaj .przycisk{--tlo:var(--pomarancz);--napis:var(--czern);--pod:var(--biel)}
+
+/* 5. Nazwa i godzina: logo powiększone do całej sekcji */
+.nazwa{background:var(--pomarancz)}
+.niebo,.skala{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px;align-items:start;padding:var(--odstep) var(--brzeg) 0}
+.niebo{position:relative;z-index:1}
+.nazwa .plakat{--f:15vw}
+.opis{display:grid;gap:20px;justify-items:start}
+.niebo .opis{padding-top:1.4vw}
+.gran{display:block;width:100%;height:32vw;margin-top:clamp(24px,3vw,56px)}
+.skala{background:var(--czern);color:var(--biel);padding-top:clamp(24px,3vw,48px);padding-bottom:clamp(24px,4vw,64px);margin-top:-1px}
+.skala .plakat b{color:var(--pomarancz)}
+/* 6. W co wierzymy */
+.wiara .plakat{--f:12vw}
+.wyznanie{border-top:2px solid;margin:0 var(--brzeg)}
+.wyznanie li{border-bottom:2px solid currentColor;padding:.16em 0 .1em;font-stretch:62%;font-weight:800;text-transform:uppercase;font-size:clamp(34px,5.6vw,96px);line-height:1;letter-spacing:-.01em;text-wrap:balance}
+.pod{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:32px var(--brzeg) var(--odstep)}
+.pod .robocze{margin-left:12px}
+
+/* 7. W tygodniu */
+.kafle{display:grid;grid-template-columns:repeat(12,1fr);background:var(--czern);color:var(--biel)}
+.kafel{grid-column:span 5;display:grid;grid-template-rows:auto auto 1fr;text-decoration:none;transition:background .2s,color .2s;overflow:hidden}
+.kafel.szeroki{grid-column:span 7}
+.kafel img,.kafel video{width:100%;height:clamp(260px,38vw,600px);object-fit:cover}
+.kafel h3{font-size:clamp(50px,6.2vw,108px);padding:clamp(18px,1.8vw,28px) var(--brzeg) 0}
+.kafel p{padding:12px var(--brzeg) clamp(28px,3vw,44px);max-width:34em}
+@media(hover:hover){.kafel:hover{background:var(--pomarancz);color:var(--czern)}}
+.kafel:focus-visible{outline-offset:-6px;background:var(--pomarancz);color:var(--czern)}
+
+/* 8. Posłuchaj */
+.posluchaj{padding:var(--odstep) var(--brzeg)}
+.posluchaj .plakat{--f:12.8vw;margin-bottom:clamp(32px,4vw,64px)}
+.posluchaj a{text-decoration:none}
+.posluchaj p a{text-decoration:underline}
+.kazania{display:grid;grid-template-columns:1.5fr 1fr;gap:40px clamp(32px,4vw,64px)}
+.ostatnie{display:block}
+.ostatnie strong{display:block;font-size:clamp(28px,3vw,46px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:20px 0 8px}
+.kadr{position:relative;display:block;overflow:hidden}
+.kadr img{width:100%;height:auto}
+.kadr svg{position:absolute;left:0;bottom:0;width:clamp(72px,8vw,120px);background:var(--pomarancz);transition:background .18s}
+@media(hover:hover){.ostatnie:hover svg{background:var(--biel)}.lista a:hover strong{text-decoration:underline;text-decoration-thickness:3px}}
+.lista{border-top:2px solid;margin-bottom:28px}
+.lista li{border-bottom:2px solid}
+.lista a{display:block;padding:18px 0}
+.lista strong{display:block;font-size:clamp(20px,1.6vw,25px);line-height:1.2}
+.kanaly{margin-bottom:20px}
+
+/* 9. Pytanie */
+.pytanie{background:var(--pomarancz);padding:var(--odstep) var(--brzeg) clamp(24px,3vw,48px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px 48px;align-items:end}
+.pytanie .plakat{--f:11.2vw}
+.pytanie .przycisk{--pod:var(--biel)}
+.email{grid-column:1/-1;font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:8.05vw;line-height:1;letter-spacing:-.012em;text-decoration:none;white-space:nowrap;margin-top:clamp(16px,3vw,56px)}
+@media(hover:hover){.email:hover{color:var(--biel)}}
+
+/* 10. Stopka */
+.stopka{background:var(--czern);color:var(--biel)}
+.mapa{position:relative}
+.adres{position:absolute;left:0;bottom:0;background:var(--pomarancz);color:var(--czern);padding:clamp(20px,2.2vw,36px) var(--brzeg);display:grid;gap:16px;justify-items:start;width:min(31vw,460px)}
+.adres .plakat{--f:min(11vw,168px)}
+.adres .plakat i{font-size:.56em}
+.adres address{font-style:normal;font-size:23px;font-weight:700;line-height:1.25}
+.adres .przycisk{--pod:var(--biel)}
+.spod{display:grid;grid-template-columns:auto 1fr;gap:24px 64px;padding:48px var(--brzeg) 40px;align-items:center}
+.spod nav{display:flex;flex-wrap:wrap;gap:6px 26px;font-weight:600}
+.spod nav a{text-decoration:none;padding:6px 0}
+.spod nav a:hover{text-decoration:underline}
+.spod p{grid-column:2}
+.drobne{font-size:14px;color:#a8a8a8}
+
+@media(max-width:1080px){
+  .menu{display:none}
+  .menu-otworz{display:block}
+  .pasek{justify-content:flex-end}
+  .pasek .logo{margin-right:auto}
+}
+
+@media(max-width:760px){
+  body{font-size:17px}
+  .pasek{gap:4px;height:60px}
+  .godzina span{display:none}
+  .pelny .godzina{padding:0 12px}
+  .godzina b{font-size:32px}
+  .hero-dol{grid-template-columns:1fr;gap:6px}
+  .hero .przyciski{grid-column:1;grid-row:auto;margin-top:8px;flex-wrap:nowrap}
+  .hero .przycisk{flex:1 1 auto;padding:0 12px;font-size:16px;min-height:52px}
+  .zaproszenie .plakat{--f:22vw}
+  .zaproszenie .duzy{width:auto;margin-left:var(--brzeg)}
+  .pelne{height:78vw}
+  .glowka,.niebo,.skala,.pytanie,.kazania{grid-template-columns:minmax(0,1fr)}
+  .wizyta .plakat{--f:21.5vw}
+  .przebieg{grid-template-columns:1fr}
+  .przebieg img{height:66vw}
+  .przebieg h3{font-size:24vw}
+  .pytania{width:100%}
+  .pytania .przycisk{width:100%}
+  .ewangelia-tlo img{width:100%;height:72svh;object-position:48% 30%}
+  .ewangelia-tlo::after{background:linear-gradient(#0000 20%,#000 66%)}
+  .krok.wstep .plakat{--f:17.6vw}
+  .krok h3{font-size:min(19vw,15svh)}
+  .nazwa .plakat{--f:22.8vw}
+  .gran{height:54vw;margin-top:12px}
+  .wiara .plakat{--f:18.8vw}
+  .wyznanie li{font-size:10.6vw;padding:.28em 0 .2em}
+  .pod .robocze{margin:8px 0 0;width:100%}
+  .kafle{display:block}
+  .kafel img,.kafel video{height:66vw}
+  .kafel h3{font-size:15vw}
+  .posluchaj .plakat{--f:16.4vw}
+  .pytanie .plakat{--f:21vw}
+  .email{white-space:normal;font-size:11.9vw;line-height:.92}
+  .mapa{display:flex;flex-direction:column-reverse}
+  .adres{position:static;width:100%;background:none;color:var(--biel);padding-top:40px}
+  .adres .plakat b{color:var(--pomarancz)}
+  .adres .przycisk{--tlo:var(--pomarancz);--napis:var(--czern)}
+  .adres .plakat{--f:38vw}
+  .adres .plakat i{font-size:.5em}
+  .spod{grid-template-columns:1fr}
+  .spod p{grid-column:1}
+  .spod nav{display:grid}
+}
+
+
+/* ————— Iteracja 2 ————— */
+
+.slowo{display:inline-block;white-space:nowrap}
+.l{display:inline-block}
+.postep{position:absolute;left:0;bottom:0;width:100%;height:3px;background:var(--pomarancz);transform-origin:0 0;scale:0 1}
+
+/* Ewangelia */
+.ewangelia-tlo canvas{position:absolute;top:0;left:0;width:100%;display:none}
+.ewangelia-tlo.zywa canvas{display:block}
+.ewangelia-tlo.zywa img{visibility:hidden}
+
+/* Góra */
+.gran-dalej{opacity:.16}
+
+/* Jedno ciało */
+.jedno{background:var(--czern);color:var(--biel);height:100lvh}
+.jedno-scena{position:sticky;top:0;height:100lvh;overflow:hidden}
+.jedno canvas{position:absolute;inset:0;width:100%;height:100%}
+.jedno blockquote{position:absolute;left:0;right:0;bottom:calc(100lvh - 100svh);padding:0 var(--brzeg) clamp(22px,4vh,44px);display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:6px 40px;opacity:var(--razem,1)}
+.jedno blockquote p{font-size:clamp(28px,3.4vw,56px);font-weight:800;line-height:1.08;letter-spacing:-.02em}
+.jedno cite{font-style:normal;font-size:17px}
+
+/* Noc nad Poznaniem: nagłówek stoi między niebem a zabudową */
+.miasto{--W:max(100vw,118lvh);--H:calc(var(--W)*1.325);background:var(--czern);color:var(--biel)}
+.miasto-scena{position:relative;height:100lvh;overflow:hidden}
+.noc-niebo{position:absolute;inset:0;background:linear-gradient(#1d1d1d,#3b3b3b 62%,#333)}
+.miasto .plakat{--f:min(18vw,21lvh);position:absolute;left:var(--brzeg);top:calc(var(--H)*.244);transform:translateY(-100%);line-height:.82;padding-bottom:.06em}
+.panorama{position:absolute;top:0;left:calc((100vw - var(--W))*.42);width:var(--W);height:var(--H)}
+.panorama img{position:absolute;left:0;top:14.34%;width:100%;height:85.66%;max-width:none}
+.panorama .swiatla{mix-blend-mode:screen;mask:url(media/noc-miasto.webp) 0 0/100% 100%}
+.miasto .duzy{position:absolute;left:var(--brzeg);bottom:calc(clamp(22px,4vh,44px) + 100lvh - 100svh);font-size:clamp(28px,3.4vw,56px);font-weight:800;line-height:1.08;letter-spacing:-.02em}
+.miasto-scena::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#000d)}
+.miasto .duzy{z-index:1}
+
+/* Karta ze szczegółami */
+.karta{border:0;padding:0;width:100%;max-width:none;height:100dvh;max-height:none;background:var(--pomarancz);color:var(--czern);overflow:auto}
+.karta[open]{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.karta::backdrop{background:var(--czern)}
+.karta>img{width:100%;height:100dvh;object-fit:cover;position:sticky;top:0}
+.karta>div{padding:clamp(28px,3.4vw,56px);display:flex;flex-direction:column;justify-content:flex-end;gap:24px;min-height:100dvh}
+.karta h3{font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(56px,7vw,140px);line-height:.88;letter-spacing:-.01em;margin-bottom:auto}
+.karta p:not(.robocze){font-size:clamp(19px,1.5vw,24px);line-height:1.42;max-width:32em}
+.karta dl{margin:0;display:grid;grid-template-columns:auto 1fr;font-size:clamp(19px,1.5vw,24px);border-top:2px solid}
+.karta dt,.karta dd{margin:0;padding:12px 0;border-bottom:2px solid}
+.karta dt{padding-right:28px}.karta dd{font-weight:700}
+.karta .przycisk{--pod:var(--biel)}
+html:has(.karta[open]){overflow:hidden}
+::view-transition-group(*){animation-duration:.52s;animation-timing-function:cubic-bezier(.3,.9,.2,1)}
+::view-transition-group(karta-zdjecie){z-index:2}
+::view-transition-group(karta-tytul){z-index:3}
+::view-transition-old(karta-zdjecie),::view-transition-new(karta-zdjecie){height:100%;object-fit:cover}
+::view-transition-old(karta-tytul),::view-transition-new(karta-tytul){width:auto;height:100%}
+
+/* Kazania */
+.kadr{background-size:cover;background-position:center}
+.kadr img{aspect-ratio:1280/672;object-fit:cover}
+
+/* E-mail i mapa */
+.email.zywy .l{font-weight:260}
+.mapa{overflow:hidden;background:var(--czern)}
+.mapa svg{display:block;width:100%;height:min(calc(100svh - 64px),60vw)}
+.trasa,.trasa-tlo{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.trasa-tlo{stroke:#000;stroke-width:17}
+.trasa{stroke:var(--pomarancz);stroke-width:9}
+.cel{fill:none;stroke:var(--pomarancz);stroke-width:5}
+
+@media(min-width:761px) and (max-aspect-ratio:1/1){
+  .ewangelia-tlo img{object-position:48% 22%}
+}
+
+@media(min-width:761px){
+  .wizyta .glowka{padding-bottom:clamp(36px,4vw,64px)}
+}
+
+@media(max-width:760px){
+  .miasto .plakat{--f:19.8vw;top:calc(var(--H)*.228)}
+  .mapa svg{height:88vw}
+  .karta[open]{display:block}
+  .karta>img{position:static;height:56vw}
+  .karta>div{min-height:calc(100dvh - 56vw);gap:20px}
+  .karta h3{font-size:17vw}
+}
+
+@media(prefers-reduced-motion:no-preference){
+  .trasa,.trasa-tlo{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .1s}
+  .widac .trasa,.widac .trasa-tlo{stroke-dashoffset:0;transition:stroke-dashoffset 2.2s cubic-bezier(.5,0,.2,1) .35s}
+  .cel{transform-box:fill-box;transform-origin:center;opacity:0}
+  .widac .cel{animation:cel 1.8s 2.3s ease-out infinite}
+  .jedno{height:270lvh}
+}
+@keyframes cel{0%{opacity:1;scale:1}70%,100%{opacity:0;scale:2.6}}
+
+/* Ruch sterowany przewijaniem. Przeglądarka bez wsparcia dostaje układ bez pinów. */
+@supports ((animation-timeline:scroll()) and (animation-range:0% 100%)){
+@media(prefers-reduced-motion:no-preference){
+  .postep{animation:pasek linear both;animation-timeline:scroll(root)}
+
+  /* zdjęcie otwiera się z kropki dwukropka */
+  .okno{view-timeline:--okno}
+  .okno img{animation:otworz cubic-bezier(.5,0,.3,1) both;animation-timeline:--okno;animation-range:entry 8% cover 46%}
+
+  /* niedziela: przewijanie w dół przesuwa dzień w bok */
+  .niedziela{height:340lvh;view-timeline:--niedziela}
+  .niedziela-scena{position:sticky;top:0;height:100lvh;overflow:hidden;background:var(--czern)}
+  .przebieg{display:flex;width:300vw;height:100%;background:none;animation:tasma linear both;animation-timeline:--niedziela;animation-range:contain}
+  .przebieg li{position:relative;flex:none;width:100vw;height:100%;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--czern);padding:96px 0 calc(clamp(48px,8vh,84px) + 100lvh - 100svh)}
+  .przebieg li:last-child{background:var(--biel);color:var(--czern)}
+  .przebieg img{position:absolute;top:0;right:0;width:62vw;height:100%;object-fit:cover;animation:zdjecie linear both;animation-timeline:--niedziela;animation-range:contain}
+  .przebieg h3{position:relative;z-index:1;font-size:min(20vw,44svh);line-height:.8;padding-top:0;white-space:nowrap}
+  .przebieg p{position:relative;z-index:1;width:38vw;max-width:27em;font-size:clamp(19px,1.6vw,25px);line-height:1.4;padding-bottom:0;padding-top:26px}
+  .os{position:absolute;left:0;bottom:calc(100lvh - 100svh);height:10px;width:100%;background:var(--czern)}
+  .os::after{content:"";position:absolute;inset:0;background:var(--pomarancz);border-right:10px solid var(--biel);animation:os linear both;animation-timeline:--niedziela;animation-range:contain}
+
+  /* Ewangelia: litery robią to, co mówi zdanie */
+  .krok{view-timeline:--krok}
+  .buduje .l{animation:zbuduj ease-out both;animation-timeline:--krok;animation-range:entry calc(42% + var(--i)*2.2%) entry calc(66% + var(--i)*2.2%)}
+  .rozchodzi .l{animation:odejdz ease-in both;animation-timeline:--krok;animation-range:exit calc(6% + var(--i)*1.5%) exit 78%}
+  .schodzi .l{animation:przyjdz cubic-bezier(.2,.7,.2,1) both;animation-timeline:--krok;animation-range:entry 22% entry calc(80% + var(--i)*.9%)}
+
+  /* wschód słońca z logo */
+  .ewangelia-tresc{padding-bottom:70lvh}
+  .nazwa{view-timeline:--nazwa;position:relative;z-index:1;margin-top:-70lvh;animation:wschod linear backwards;animation-timeline:--nazwa;animation-range:entry 0% entry 100%}
+  .niebo{animation:zapal linear both;animation-timeline:--nazwa;animation-range:entry 50% entry 78%}
+  .gran{view-timeline:--gran;overflow:visible}
+  .gran-dalej{animation:gran-dalej linear both;animation-timeline:--gran;animation-range:entry 0% cover 70%}
+  .gran-blisko{animation:gran-blisko linear both;animation-timeline:--gran;animation-range:entry 0% cover 45%}
+
+  /* wyznanie twardnieje jak skała */
+  .wyznanie li{view-timeline:--li;animation:stwardniej linear both;animation-timeline:--li;animation-range:entry 60% cover 40%}
+
+  /* noc */
+  .miasto{height:270lvh;view-timeline:--miasto}
+  .miasto-scena{position:sticky;top:0}
+  .miasto .plakat{animation:wzejdz cubic-bezier(.2,.7,.3,1) both,zajdz linear forwards;animation-timeline:--miasto,--miasto;animation-range:entry 45% contain 10%,contain 14% contain 90%}
+  .panorama{animation:przelot cubic-bezier(.4,0,.5,1) both;animation-timeline:--miasto;animation-range:contain 12% contain 92%}
+  .swiatla{animation:zapal linear both;animation-timeline:--miasto;animation-range:contain 10% contain 66%}
+  .miasto .duzy{animation:zapal linear both;animation-timeline:--miasto;animation-range:contain 72% contain 90%}
+
+  .kafel img,.kafel video{animation:oddal linear both;animation-timeline:view();animation-range:cover}
+  .kafel{overflow:clip}
+
+  /* mapa kładzie się na stole */
+  .mapa{view-timeline:--mapa;perspective:1100px}
+  .mapa svg{transform-origin:50% 100%;animation:poloz ease-out both;animation-timeline:--mapa;animation-range:entry 0% entry 92%}
+}
+}
+@keyframes pasek{from{scale:0 1}to{scale:1 1}}
+@keyframes os{from{right:calc(100% - 10px)}to{right:0}}
+@keyframes otworz{from{clip-path:inset(34% 45% 34% 45%);scale:1.35}to{clip-path:inset(0);scale:1}}
+@keyframes tasma{0%,9%{transform:none}42%,56%{transform:translateX(-100vw)}90%,100%{transform:translateX(-200vw)}}
+@keyframes zdjecie{from{object-position:22% 50%}to{object-position:78% 50%}}
+@keyframes zbuduj{from{translate:0 .7em;font-weight:100;opacity:0}to{translate:0 0;font-weight:900;opacity:1}}
+@keyframes odejdz{from{translate:0 0;rotate:0deg;opacity:1}to{translate:var(--x) var(--y);rotate:var(--r);opacity:0}}
+@keyframes przyjdz{from{translate:var(--x) var(--y);rotate:var(--r);opacity:0}to{translate:0 0;rotate:0deg;opacity:1}}
+@keyframes wschod{from{clip-path:circle(16vmin at 50% 16vmin)}55%{clip-path:circle(46vmax at 50% 46vmax)}to{clip-path:circle(1400vmax at 50% 1400vmax)}}
+@keyframes gran-dalej{from{transform:translateY(62%)}to{transform:none}}
+@keyframes gran-blisko{from{transform:translateY(28%)}to{transform:none}}
+@keyframes stwardniej{from{font-weight:100}to{font-weight:800}}
+@keyframes wzejdz{from{translate:0 92%}to{translate:0 0}}
+@keyframes zajdz{to{transform:translateY(calc(-100% - (var(--H) - 100lvh)*.62))}}
+@keyframes przelot{to{transform:translateY(calc(100lvh - var(--H)))}}
+@keyframes zapal{from{opacity:0}to{opacity:1}}
+@keyframes oddal{from{scale:1.16}to{scale:1}}
+@keyframes poloz{from{transform:rotateX(52deg) scale(1.3)}to{transform:none}}
+
+@media(max-width:760px){
+@supports ((animation-timeline:scroll()) and (animation-range:0% 100%)){
+@media(prefers-reduced-motion:no-preference){
+  .przebieg img{width:100vw;height:58%;bottom:auto}
+  .przebieg h3{font-size:30vw}
+  .przebieg p{width:100vw;font-size:18px;padding-top:18px;min-height:9.5em}
+  .wyznanie li{animation:przygas linear both;animation-timeline:--li;animation-range:entry 60% cover 34%}
+}
+}
+}
+@keyframes przygas{from{opacity:.14}to{opacity:1}}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero{height:100lvh}
+  .hero-scena{--zejscie:0}
+  *,*::before,*::after{transition:none!important}
+}

@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kościół na Skale, Poznań. Niedziela, 12:12</title>
+<meta name="description" content="Zbór baptystów w Poznaniu. Nabożeństwo w każdą niedzielę o 12:12, Hotel ForZa, ul. Dworska 1.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%27460 240 1020 1020%27%3E%3Cpath fill=%27%23fbad48%27 d=%27M609 1040 915 735 1045 850 1145 800 1370 985A458 458 0 1 0 609 1040Z%27/%3E%3Cpath fill=%27none%27 stroke=%27%232c2f31%27 stroke-width=%2773%27 d=%27M702 1128A458 458 0 1 0 609 1040L915 735 1045 850 1145 800 1437 1045%27/%3E%3C/svg%3E">
+<link rel="preload" href="fonty/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styl.css">
+<script type="module" src="ruch.js"></script>
+</head>
+<body>
+
+<svg class="wzory" width="0" height="0" aria-hidden="true">
+  <symbol id="znak" viewBox="460 240 1020 1020">
+    <path class="znak-niebo" d="M609 1040 915 735 1045 850 1145 800 1370 985A458 458 0 1 0 609 1040Z"/>
+    <path class="znak-linia" d="M702 1128A458 458 0 1 0 609 1040L915 735 1045 850 1145 800 1437 1045"/>
+  </symbol>
+</svg>
+
+<a class="pomin" href="#tresc">Przejdź do treści</a>
+
+<header class="pasek" data-pasek>
+  <a class="logo" href="#" aria-label="Kościół na Skale, początek strony">
+    <svg aria-hidden="true"><use href="#znak"/></svg>
+    <span><i>Kościół</i><b>na Skale</b></span>
+  </a>
+  <nav class="menu" aria-label="Główne">
+    <a href="#pierwszy-raz">Pierwszy raz</a>
+    <a href="#ewangelia">Ewangelia</a>
+    <a href="#wiara">W co wierzymy</a>
+    <a href="#tydzien">W tygodniu</a>
+    <a href="#posluchaj">Posłuchaj</a>
+    <a href="#kontakt">Kontakt</a>
+  </nav>
+  <a class="godzina" href="#dojazd"><b>12:12</b><span>Niedziela<br>Hotel ForZa</span></a>
+  <span class="postep" aria-hidden="true"></span>
+  <button class="menu-otworz" type="button" popovertarget="menu-tel">Menu</button>
+</header>
+
+<div class="menu-tel" id="menu-tel" popover aria-label="Menu">
+  <button class="menu-zamknij" type="button" popovertarget="menu-tel" popovertargetaction="hide">Zamknij</button>
+  <a href="#pierwszy-raz">Pierwszy raz</a>
+  <a href="#ewangelia">Ewangelia</a>
+  <a href="#wiara">W co wierzymy</a>
+  <a href="#tydzien">W tygodniu</a>
+  <a href="#posluchaj">Posłuchaj</a>
+  <a href="#kontakt">Kontakt</a>
+  <a href="#dojazd">Jak dojechać</a>
+</div>
+
+<main id="tresc">
+
+<!-- 1. Hero -->
+<section class="hero" data-hero>
+  <div class="hero-scena">
+    <video class="hero-film" muted loop playsinline preload="auto" poster="media/hero-plakat.webp" aria-hidden="true">
+      <source src="media/hero-telefon.mp4" type="video/mp4" media="(max-aspect-ratio: 4/5)">
+      <source src="media/hero.mp4" type="video/mp4">
+    </video>
+    <canvas class="hero-okno" aria-hidden="true"></canvas>
+    <div class="hero-dol">
+      <h1><span class="ukryte">Kościół na Skale. </span>Niedziela, 12:12<br><span class="cienko">Hotel ForZa, Dworska 1, Poznań</span></h1>
+      <p class="najblizsza" data-najblizsza></p>
+      <div class="przyciski">
+        <a class="przycisk" href="#pierwszy-raz">Jestem tu pierwszy raz</a>
+        <a class="przycisk jasny" href="#dojazd">Jak dojechać</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Zaproszenie -->
+<section class="zaproszenie">
+  <h2 class="plakat"><i data-litery data-fala>Każdy jest</i><b>mile widziany</b></h2>
+  <p class="duzy">Jesteśmy kościołem w Poznaniu. Naszą tożsamość opieramy na Bogu Ojcu, Jezusie Chrystusie i Duchu Świętym. Przyjdź sam, z rodziną albo ze znajomym. Także wtedy, gdy nie wierzysz.</p>
+  <div class="okno"><img class="pelne" src="media/smiech.webp" width="1726" height="1151" alt="Dwóch mężczyzn śmieje się przy kawie po nabożeństwie, jeden trzyma na rękach dziecko" loading="lazy"></div>
+</section>
+
+<!-- 3. Pierwsza wizyta -->
+<section class="wizyta" id="pierwszy-raz">
+  <div class="glowka">
+    <h2 class="plakat"><i>Jesteś tu</i><b>pierwszy raz?</b></h2>
+    <p class="duzy">Nie musisz nikogo znać ani nic umieć. Tak wygląda nasza niedziela.</p>
+  </div>
+  <div class="niedziela"><div class="niedziela-scena">
+  <ol class="przebieg">
+    <li>
+      <img src="media/bufet.webp" width="1300" height="866" alt="Bufet z ciastem i kawą w sali hotelu" loading="lazy">
+      <h3>Przed</h3>
+      <p>Przyjdź kilkanaście minut wcześniej na kawę. Powiedz komukolwiek, że jesteś pierwszy raz, a pokaże Ci salę i pomoże z dziećmi.</p>
+    </li>
+    <li class="srodek">
+      <img src="media/zbor.webp" width="2000" height="1333" alt="Ludzie stoją w jasnej sali podczas nabożeństwa" loading="lazy">
+      <h3>12:12</h3>
+      <p>Śpiewamy, modlimy się i słuchamy kazania z Biblii. Możesz śpiewać z nami albo po prostu siedzieć i słuchać.</p>
+    </li>
+    <li>
+      <img src="media/seniorka.webp" width="1300" height="866" alt="Starsza osoba z kubkiem kawy uśmiecha się w rozmowie" loading="lazy">
+      <h3>Po</h3>
+      <p>Zostań na kawę i ciasto. To najlepszy moment, żeby zapytać o wszystko i poznać kilka osób.</p>
+    </li>
+  </ol>
+  <span class="os" aria-hidden="true"></span>
+  </div></div>
+  <div class="pytania">
+    <details name="wizyta" open><summary>Co z dziećmi?</summary>
+      <p>W czasie nabożeństwa działa Kids Club, zajęcia dla dzieci od 4 lat. Są za darmo. Możesz zostać z dzieckiem albo zostawić je pod naszą opieką.</p></details>
+    <details name="wizyta"><summary>W co się ubrać?</summary>
+      <p>W to, w czym chodzisz na co dzień. Jedni przychodzą w bluzie, inni w marynarce.</p></details>
+    <details name="wizyta"><summary>Z kim porozmawiać?</summary>
+      <p>Z każdym przy stole z kawą. Jeśli wolisz wcześniej, napisz na <a href="#kontakt">kontakt@kosciolnaskale.pl</a>, a umówimy się przed wejściem.</p></details>
+    <details name="wizyta"><summary>English? Українська?</summary>
+      <p lang="en">If you are an English speaker, message us before Sunday and we will make sure to have a translator for you.</p>
+      <p lang="uk">Не розмовляєте польською? Напишіть нам до неділі, і ми пошукаємо перекладача.</p></details>
+    <a class="przycisk" href="#">Wszystko o pierwszej wizycie</a>
+  </div>
+</section>
+
+<!-- 4. Ewangelia -->
+<section class="ewangelia" id="ewangelia" data-ewangelia>
+  <div class="ewangelia-tlo" aria-hidden="true">
+    <canvas data-woda></canvas>
+    <img class="szare" src="media/chrzest.webp" width="2028" height="1352" alt="" loading="lazy">
+    <img class="kolor" src="media/chrzest.webp" width="2028" height="1352" alt="" loading="lazy">
+  </div>
+  <div class="ewangelia-tresc">
+    <div class="krok wstep">
+      <h2 class="plakat"><i>Ewangelia znaczy</i><b>dobra wiadomość</b></h2>
+    </div>
+    <div class="krok"><h3 class="buduje" data-litery>Bóg nas stworzył</h3><p>Nie jesteś przypadkiem. Bóg stworzył nas, żebyśmy żyli blisko Niego.</p></div>
+    <div class="krok"><h3 class="rozchodzi" data-litery>Odeszliśmy</h3><p>Wolimy żyć po swojemu, bez Niego. Biblia nazywa to grzechem. Sami tego nie naprawimy.</p></div>
+    <div class="krok"><h3 class="schodzi" data-litery>Jezus przyszedł po nas</h3><p>Umarł za nasze grzechy i zmartwychwstał. Kto Mu zaufa, wraca do Boga. To dar, nie nagroda.</p>
+      <a class="przycisk" href="#">Poznaj Ewangelię</a>
+      <p class="robocze">Tekst roboczy, ostateczny napisze zbór</p></div>
+  </div>
+</section>
+
+<!-- 5. Dlaczego ta nazwa, dlaczego ta godzina -->
+<section class="nazwa">
+  <div class="niebo">
+    <h2 class="plakat"><i>Dlaczego</i><b>na&nbsp;Skale?</b></h2>
+    <div class="opis">
+      <p class="duzy">Jezus opowiedział o dwóch domach. Przyszła burza i ustał tylko ten, który ktoś zbudował na skale. Chcemy budować na Nim.</p>
+      <p class="robocze">Mt 7,24–27. Tekst roboczy, ostateczny napisze zbór</p>
+    </div>
+  </div>
+  <svg class="gran" viewBox="0 0 1440 460" preserveAspectRatio="none" aria-hidden="true"><path class="gran-dalej" d="M380 460 700 150 830 262 1010 60 1440 420V460Z"/><path class="gran-blisko" d="M0 460 460 0 655 173 805 98 1240 460Z"/></svg>
+  <div class="skala">
+    <h2 class="plakat"><i>Dlaczego</i><b>12:12?</b></h2>
+    <div class="opis">
+      <p class="duzy">Bo w niedzielę na 12:12 zdążysz spokojnie, nawet z dziećmi. I dlatego, że godzina ma ten sam zapis co werset, który mówi, czym jest kościół.</p>
+      <p class="robocze">Tekst roboczy, ostateczny napisze zbór</p>
+    </div>
+  </div>
+  <div class="jedno" data-jedno>
+    <div class="jedno-scena">
+      <canvas role="img" aria-label="Twarze ludzi z kościoła składają się w napis 12:12"></canvas>
+      <blockquote>
+        <p>Jest jedno, lecz członków ma wiele.</p>
+        <cite>O ciele i o kościele: 1 List do Koryntian 12:12</cite>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- 6. W co wierzymy -->
+<section class="wiara" id="wiara">
+  <div class="glowka">
+    <h2 class="plakat"><i>Jesteśmy</i><b>baptystami</b></h2>
+    <div>
+      <p class="duzy">Baptyści to chrześcijanie, protestanci. Należymy do Kościoła Chrześcijan Baptystów w RP. To oficjalny związek wyznaniowy, a jego relacje z państwem reguluje ustawa z 1995 roku.</p>
+      <p class="robocze">Datę ustawy sprawdzi zbór</p>
+      <p class="duzy">Nie jesteśmy sektą. Przyjdź, posłuchaj, zapytaj i wyjdź, kiedy chcesz.</p>
+    </div>
+  </div>
+  <ul class="wyznanie">
+    <li>Bóg jest jeden: Ojciec, Syn i Duch Święty</li>
+    <li>Biblia jest Słowem Boga</li>
+    <li>Zbawienie jest darem, nie nagrodą</li>
+    <li>Chrzest jest dla tych, którzy uwierzyli</li>
+    <li>Kościół to ludzie, nie budynek</li>
+  </ul>
+  <div class="pod">
+    <a class="przycisk" href="#">Całe wyznanie wiary</a>
+    <a class="przycisk obrys" href="https://baptysci.pl">baptysci.pl</a>
+    <p class="robocze">Tekst roboczy, ostateczny napisze zbór</p>
+  </div>
+</section>
+
+<!-- 7. Życie w tygodniu -->
+<section class="tydzien" id="tydzien">
+  <div class="miasto">
+    <div class="miasto-scena">
+      <div class="noc-niebo"></div>
+      <h2 class="plakat"><i>Nie tylko</i><b>w&nbsp;niedzielę</b></h2>
+      <div class="panorama" role="img" aria-label="Poznań nocą z lotu ptaka: wieżowce, Fara i plac Kolegiacki">
+        <img src="media/noc-miasto.webp" width="2000" height="2270" alt="" loading="lazy">
+        <img class="swiatla" src="media/noc-swiatla.webp" width="1400" height="1589" alt="" loading="lazy">
+      </div>
+      <p class="duzy">Miasto żyje przez cały tydzień. My też.</p>
+    </div>
+  </div>
+  <div class="kafle">
+    <a class="kafel szeroki" href="#o-kids" data-otworz="o-kids">
+      <img src="media/dzieci.webp" width="1300" height="866" alt="Dzieci śpiewają z rękami w górze" loading="lazy">
+      <h3>Kids Club</h3>
+      <p>Zajęcia z Biblią, zabawą i plastyką dla dzieci od 4 lat. Za darmo, także dla dzieci spoza naszego kościoła.</p>
+    </a>
+    <a class="kafel" href="#o-asb" data-otworz="o-asb">
+      <video muted loop playsinline preload="none" poster="media/asb-plakat.webp" data-film-kafla aria-label="Spotkanie ASB: rozmowa w kręgu i otwarta Biblia"><source src="media/asb.mp4" type="video/mp4"></video>
+      <h3>ASB we wtorki</h3>
+      <p>Akademickie Spotkania Biblijne. Kawa, fragment Biblii, rozmowa, a potem planszówki do późna.</p>
+    </a>
+    <a class="kafel" href="#o-grupki" data-otworz="o-grupki">
+      <img src="media/dom.webp" width="1300" height="866" alt="Spotkanie w salonie, ludzie siedzą w kręgu" loading="lazy">
+      <h3>Grupki domowe</h3>
+      <p>Kilka osób w czyimś salonie. Czytamy Biblię, modlimy się i znamy się po imieniu.</p>
+    </a>
+    <a class="kafel szeroki" href="#o-czas" data-otworz="o-czas">
+      <img src="media/planszowka.webp" width="1300" height="867" alt="Planszówka i herbata przy wspólnym stole" loading="lazy">
+      <h3>Planszówki, sport, wyjazdy</h3>
+      <p>Zwykły czas razem. Dobry początek, jeśli nabożeństwo to na razie za dużo.</p>
+    </a>
+  </div>
+
+  <dialog class="karta" id="o-kids" aria-labelledby="t-kids">
+    <img src="media/dzieci.webp" width="1300" height="866" alt="">
+    <div><h3 id="t-kids">Kids Club</h3>
+      <dl><dt>Kiedy</dt><dd>W niedzielę, w czasie nabożeństwa</dd><dt>Dla kogo</dt><dd>Maluchy 4–5 lat i starszaki od 6 lat</dd><dt>Ile kosztuje</dt><dd>Nic</dd></dl>
+      <p>Dzieci poznają historię z Biblii, bawią się wokół jej tematu i robią prace plastyczne. Możesz zostać z dzieckiem albo iść na nabożeństwo.</p>
+      <div class="przyciski"><a class="przycisk" href="https://www.youtube.com/channel/UCZ7C2mYJZgB-ztcnJWoyJww">Odcinki na YouTube</a><button class="przycisk obrys" type="button" data-zamknij>Zamknij</button></div></div>
+  </dialog>
+  <dialog class="karta" id="o-asb" aria-labelledby="t-asb">
+    <img src="media/asb-plakat.webp" width="960" height="540" alt="">
+    <div><h3 id="t-asb">ASB we wtorki</h3>
+      <dl><dt>Kiedy</dt><dd>W każdy wtorek</dd><dt>Dla kogo</dt><dd>Studenci i nie tylko</dd><dt>Gdzie</dt><dd>Aktualne miejsce podajemy na Instagramie</dd></dl>
+      <p>Zaczynamy od kawy, herbaty i rozmów. Potem dyskutujemy o fragmencie z Biblii. Najwytrwalsi zostają do późna na planszówki.</p>
+      <div class="przyciski"><a class="przycisk" href="https://www.instagram.com/asb_poznan/">ASB na Instagramie</a><button class="przycisk obrys" type="button" data-zamknij>Zamknij</button></div></div>
+  </dialog>
+  <dialog class="karta" id="o-grupki" aria-labelledby="t-grupki">
+    <img src="media/dom.webp" width="1300" height="866" alt="">
+    <div><h3 id="t-grupki">Grupki domowe</h3>
+      <p>Mała grupa to najprostszy sposób, żeby kogoś naprawdę poznać. Napisz, w jakiej części Poznania mieszkasz, a podpowiemy, dokąd masz najbliżej.</p>
+      <p class="robocze">Dni i dzielnice dopisze zbór</p>
+      <div class="przyciski"><a class="przycisk" href="#kontakt" data-zamknij>Napisz do nas</a><button class="przycisk obrys" type="button" data-zamknij>Zamknij</button></div></div>
+  </dialog>
+  <dialog class="karta" id="o-czas" aria-labelledby="t-czas">
+    <img src="media/planszowka.webp" width="1300" height="867" alt="">
+    <div><h3 id="t-czas">Planszówki, sport, wyjazdy</h3>
+      <p>Gramy, jeździmy pod namioty i siedzimy przy ognisku. Nie musisz być z kościoła, żeby przyjść. Najbliższe terminy są na Facebooku.</p>
+      <p class="robocze">Stałe terminy dopisze zbór</p>
+      <div class="przyciski"><a class="przycisk" href="https://www.facebook.com/kosciolnaskale">Terminy na Facebooku</a><button class="przycisk obrys" type="button" data-zamknij>Zamknij</button></div></div>
+  </dialog>
+</section>
+
+<!-- 8. Posłuchaj -->
+<section class="posluchaj" id="posluchaj">
+  <h2 class="plakat"><i>Posłuchaj,</i><b>zanim przyjdziesz</b></h2>
+  <div class="kazania">
+    <a class="ostatnie" href="https://www.youtube.com/watch?v=-WkqYASBJY0">
+      <span class="kadr"><img src="media/kazanie-wkq.webp" width="1280" height="672" alt="" loading="lazy" data-kadr><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M36 26 76 50 36 74Z"/></svg></span>
+      <strong>Lud, który chodzi w ciemności</strong>
+      <span>Ostatnie kazanie. Piotr Gruchała, Izajasza 9,1–6</span>
+    </a>
+    <div>
+      <ul class="lista">
+        <li><a href="https://www.youtube.com/watch?v=HZ9AhavhYAA" data-podglad="media/kazanie-HZ9.webp"><strong>Oczekuj w gotowości i radości</strong><span>Maciej Kociński, Łukasza 12,35–40</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=X5tiwZmEL1k" data-podglad="media/kazanie-X5t.webp"><strong>Proście, szukajcie, pukajcie</strong><span>Szymon Woźniak, Mateusza 7,7–12</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=i2mVxxCvbA8" data-podglad="media/kazanie-i2m.webp"><strong>Toksyczna spirala religijności</strong><span>Piotr Gruchała, Marka 9,30–48</span></a></li>
+      </ul>
+      <div class="kanaly">
+        <a class="przycisk obrys" href="https://www.youtube.com/channel/UCDBYGQO9b61KzIBE5N08VsA/videos">YouTube</a>
+        <a class="przycisk obrys" href="https://open.spotify.com/show/1OCpb2pfG139YfI3oCOxl3">Spotify</a>
+        <a class="przycisk obrys" href="https://open.spotify.com/artist/4Cx21gspw4SGwzRnCpAaER">KnS Music</a>
+      </div>
+      <p>W niedzielę o 12:12 nadajemy na żywo na <a href="https://www.facebook.com/kosciolnaskale/videos">Facebooku</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Masz pytanie? -->
+<section class="pytanie" id="kontakt">
+  <h2 class="plakat"><i>Masz pytanie?</i><b>Napisz.</b></h2>
+  <div class="opis">
+    <p class="duzy">O wiarę, o kościół, o niedzielę. Nie mamy formularza. Czyta i odpisuje człowiek, a jeśli chcesz, spotka się z Tobą na kawę.</p>
+    <div class="przyciski">
+      <a class="przycisk" href="https://m.me/kosciolnaskale">Messenger</a>
+      <a class="przycisk" href="https://www.instagram.com/kosciolnaskale/">Instagram</a>
+      <button class="przycisk obrys" type="button" data-kopiuj="kontakt@kosciolnaskale.pl">Skopiuj e-mail</button>
+    </div>
+  </div>
+  <a class="email" href="mailto:kontakt@kosciolnaskale.pl" data-litery data-blisko>kontakt@ kosciolnaskale.pl</a>
+</section>
+
+</main>
+
+<!-- 10. Stopka -->
+<footer class="stopka" id="dojazd">
+  <div class="mapa">
+    <div class="mapa-plan"><svg data-mapa viewBox="0 0 1800 1080" preserveAspectRatio="xMidYMin slice" role="img" aria-label="Mapa okolicy z trasą: od przystanku tramwajowego Naramowice do Hotelu ForZa przy ulicy Dworskiej jest około 350 metrów pieszo">
+      <image href="media/mapa.webp" width="1800" height="1080"/>
+      <path class="trasa-tlo" pathLength="1" d="M974 224V266L1004 270 1014 276 1016 342 1021 395 1025 418 1041 420 1054 425 1081 431 1112 452"/><path class="trasa" pathLength="1" d="M974 224V266L1004 270 1014 276 1016 342 1021 395 1025 418 1041 420 1054 425 1081 431 1112 452"/>
+      <rect class="cel" x="1101" y="441" width="58" height="58"/>
+    </svg></div>
+    <div class="adres">
+      <p class="plakat"><i>Niedziela</i><b>12:12</b></p>
+      <address>Hotel ForZa<br>ul. Dworska 1<br>61-619 Poznań</address>
+      <p>Tramwajem: przystanek Naramowice, potem ok.&nbsp;350&nbsp;m pieszo.</p>
+      <a class="przycisk" href="https://www.google.com/maps/dir/?api=1&amp;destination=Hotel+ForZa+Dworska+1+Pozna%C5%84">Wyznacz trasę</a>
+    </div>
+  </div>
+  <div class="spod">
+    <a class="logo" href="#" aria-label="Kościół na Skale, początek strony"><svg aria-hidden="true"><use href="#znak"/></svg><span><i>Kościół</i><b>na Skale</b></span></a>
+    <nav aria-label="Stopka">
+      <a href="#">Wesprzyj nas</a>
+      <a href="#">Standardy Ochrony Małoletnich</a>
+      <a href="#">Polityka prywatności</a>
+      <a href="https://www.facebook.com/kosciolnaskale">Facebook</a>
+      <a href="https://www.instagram.com/kosciolnaskale/">Instagram</a>
+      <a href="https://www.youtube.com/channel/UCDBYGQO9b61KzIBE5N08VsA">YouTube</a>
+    </nav>
+    <p>Należymy do <a href="https://baptysci.pl">Kościoła Chrześcijan Baptystów w RP</a>.</p>
+    <p class="drobne">Mapa: © współtwórcy OpenStreetMap. Zdjęcia miasta: Lesiex, Wikimedia Commons, CC BY-SA 4.0, przerobione na czarno-białe.</p>
+  </div>
+</footer>
+</body>
+</html>
